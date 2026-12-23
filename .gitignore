@@ -2,3 +2,4 @@
 *.pdf
 *.raw.json
 node_modules/
+!deck.pdf
