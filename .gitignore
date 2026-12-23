@@ -1,0 +1,4 @@
+.env
+*.pdf
+*.raw.json
+node_modules/

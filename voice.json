@@ -1,0 +1,4 @@
+{
+  "provider": "sarvam",
+  "provider_config": {"voice": "Suhani", "voice_id": "suhani", "model": "bulbul:v3", "language": "en"}
+}
