@@ -1,0 +1,142 @@
+[
+  {
+    "name": "verify_account",
+    "description": "Use this first, as soon as the caller has told you their mobile number and the last 4 digits of their account number. It verifies them and returns their plan and data usage. If verified is false, ask for the last 4 digits again.",
+    "pre_call_message": "Thank you. One moment while I check your account.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string",
+          "description": "Caller's 10-digit mobile number, digits only."
+        },
+        "account_last4": {
+          "type": "string",
+          "description": "Last 4 digits of the account number."
+        }
+      },
+      "required": [
+        "mobile",
+        "account_last4"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "mobile": "%(mobile)s",
+        "account_last4": "%(account_last4)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1"
+      }
+    }
+  },
+  {
+    "name": "check_outage",
+    "description": "Use this after verify_account returned verified true and data_left_gb is above 0, with the pincode from that result, for any connectivity problem. If there is an outage, tell the caller the cause and expected fix time instead of troubleshooting.",
+    "pre_call_message": "Let me check for any network issue in your area.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pincode": {
+          "type": "string",
+          "description": "6-digit pincode from verify_account."
+        }
+      },
+      "required": [
+        "pincode"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "pincode": "%(pincode)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1"
+      }
+    }
+  },
+  {
+    "name": "run_line_test",
+    "description": "Use this only for a home broadband or Wi-Fi problem, after check_outage found no outage. Never use it for mobile data or signal problems. Tell the caller the result and the self-fix step.",
+    "pre_call_message": "I am running a quick test on your line. This takes a moment.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string",
+          "description": "Caller's 10-digit mobile number."
+        }
+      },
+      "required": [
+        "mobile"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "mobile": "%(mobile)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1"
+      }
+    }
+  },
+  {
+    "name": "raise_ticket",
+    "description": "Call this only when your previous reply read the ticket summary and ended with 'Shall I raise the ticket?', and the caller answered with a clear yes. Never call it straight after 'Did that help?' or straight after the caller asks for a ticket.",
+    "pre_call_message": "I am raising a ticket for our technical team now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string",
+          "description": "Caller's 10-digit mobile number."
+        },
+        "issue": {
+          "type": "string",
+          "description": "One of: no_internet, slow_speed, no_signal, billing, other."
+        },
+        "priority": {
+          "type": "string",
+          "description": "P1, P2 or P3. Use the recommended_priority from run_line_test if there is one, else P3."
+        },
+        "summary": {
+          "type": "string",
+          "description": "One or two sentences: what the caller said and what was tried."
+        }
+      },
+      "required": [
+        "mobile",
+        "issue",
+        "priority",
+        "summary"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "mobile": "%(mobile)s",
+        "issue": "%(issue)s",
+        "priority": "%(priority)s",
+        "summary": "%(summary)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+      "api_token": "Bearer <MESA_CLASS_KEY>",
+      "headers": {
+        "X-Mesa-Soft-Errors": "1"
+      }
+    }
+  }
+]

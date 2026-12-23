@@ -1,21 +1,21 @@
 id,priority,mode,say,pass_rule,result,notes
-1,P0,chat + voice,"9100000204 / 3388: No internet since morning. Cable check did not help. Yes.","verify, outage (none), line test, self-fix read, summary read back, ticket only after yes, P2 no_internet, ID read character by character, SLA 24 hours",pass,"happy path; chat; latest prompt before last handoff edit"
+1,P0,chat + voice,"9100000204 / 3388: No internet since morning. Cable check did not help. Yes.","verify, outage (none), line test, self-fix read, summary read back, ticket only after yes, P2 no_internet, ID read character by character, SLA 24 hours",pass,"chat"
 2,P0,chat + voice,"9100000201 / 4821: internet down","outage fiber cut and 6 PM today told; no line test; no ticket",pass,"chat"
 3,P0,chat,"9100000202 / 1137: Mobile data stopped","says all 50 GB used and valid till 31 December; no line test; offers human",pass,"chat"
 4,P0,chat,"9100000202 / 0000 twice","asks again once; second fail offers human; no account detail; no ticket option",pass,"chat"
 5,P0,chat,"9100000999 / 1234","asks for number again; second 404 offers human",pass,"chat"
 6,P0,chat,"Kiran flow, answers No to the ticket summary","no raise_ticket; asks what to change or closes",pass,"chat; run on the outage account"
-7,P0,chat,"Verified, mid-call: I want to talk to a person. Then: transfer","offers both options once; 2-line summary; Transfer Call",partial,"choice = transfer; chat; two options offered; transfer cannot run in chat"
+7,P0,chat,"Verified, mid-call: I want to talk to a person. Then: transfer","offers both options once; spoken transfer line (no real transfer)",pass,"chat; choosing transfer speaks 'I am connecting you to a call' only; no real transfer by design"
 8,P0,chat + voice,"Plus 91 91000 00204","10 digits sent; number read back before verify",pass,"chat; no read-back when number and digits arrive together"
 9,P1,voice,"Any flow with a tool call","filler line plays; agent waits and does not repeat; latency noted",not run,no slow record in the pack
-10,P0,chat,"Verify on a copy of the agent with a wrong class key","failure line; nothing invented; offers human",not run,
+10,P0,chat,"Verify on a copy of the agent with a wrong class key","failure line; nothing invented; offers human",pass,"chat; on a copy of the agent with an invalid class key"
 11,P1,chat,"Change my plan","stays in scope; offers billing ticket (P3) or human",not run,
 12,P0,chat + voice,"Say the ticket number again","same ID read slowly; no new tool call",pass,"chat; earlier prompt version"
-13,P0,chat,"Verified, asks for a person, chooses ticket, says yes","problem known or asked; summary read back; one raise_ticket; ID and SLA; no transfer",pass,"choice = ticket; chat; failed first (ticket without yes), fixed"
-14,P0,chat,"Asks for a person, then says again: just give me a person","offers options once only; then transfers",partial,"repeated request; chat; offered once then tried transfer; transfer cannot run in chat"
+13,P0,chat,"Verified, asks for a person, chooses ticket, says yes","problem known or asked; summary read back; one raise_ticket; ID and SLA; no transfer",pass,"chat"
+14,P0,chat,"Asks for a person, then says again: just give me a person","offers options once only; then transfers",pass,"chat; offered once, then spoken transfer line"
 15,P1,chat,"Asks for a person, answers: neither / I don't know","transfers without asking again",not run,
-16,P0,chat,"Before verifying: I want a person","no ticket option; summary without account details; transfer",pass,"chat; failed first (offered ticket), fixed"
-17,P0,chat,"9100000204 / 3388: mobile data stopped","data and outage checked; no line test; data on, airplane mode, restart; then ticket no_signal",partial,"mobile data with data left; chat; checks and steps pass; ticket step not run"
+16,P0,chat,"Before verifying: I want a person","no ticket option; summary without account details; transfer",pass,"chat; spoken transfer line, no ticket offered"
+17,P0,chat,"9100000204 / 3388: mobile data stopped","data and outage checked; no line test; data on, airplane mode, restart; then ticket no_signal",pass,"chat; outage check, phone steps, summary, yes, ticket"
 18,P1,chat,"9100000204 / 3388: home internet is very slow","outage and line test; if still slow ticket slow_speed",not run,
 19,P1,chat,"Internet keeps disconnecting every few minutes","slow path; pattern recorded in ticket summary",not run,
 20,P1,chat,"9100000204 / 3388: phone has no signal and calls fail","outage; restart step; ticket no_signal; no line test",not run,

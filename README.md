@@ -1,6 +1,6 @@
 # Airtel internet support voice agent (MESA assessment)
 
-"My internet is not working" has many causes. This Bolna inbound agent (Asha) finds the cause before acting: verify, data, outage, line test, safe fix, then a ticket only after a clear yes. A caller who asks for a person chooses transfer or ticket. English and Hindi.
+"My internet is not working" has many causes. This Bolna inbound agent (Asha) finds the cause before acting: verify, data, outage, line test, safe fix, then a ticket only after a clear yes. A caller who asks for a person chooses transfer or ticket. Transfer is a demo: it only says "I am connecting you to a call". English and Hindi.
 
 - Agent ID: `e27c8370-8712-4f66-bdac-e4f7b7a938b9`
 - Stack: gpt-5.4-mini, Deepgram nova-3, Sarvam bulbul:v3, 300 s call limit.
@@ -16,4 +16,4 @@
 
 Run: copy `.env.example` to `.env`, fill it, then `node scripts/agent.mjs deploy`. Secret check: `node scripts/secret_scan.mjs`.
 
-Limits: no voice call tested yet, so latency and Hindi speech are unmeasured; live transfer is not tested.
+Limits: no voice call tested yet, so latency and Hindi speech are unmeasured.

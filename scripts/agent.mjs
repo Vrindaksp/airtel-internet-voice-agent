@@ -17,17 +17,15 @@ const id = existsSync("agent_id.txt") ? readFileSync("agent_id.txt", "utf8").tri
 
 function build() {
   need("MESA_CLASS_KEY");
-  // Without a transfer number the Transfer Call tool is left out, and the prompt says so.
-  const tools = JSON.parse(unmask(readFileSync("tools/tools.json", "utf8")))
-    .filter((t) => t.key !== "transfer_call" || env.TRANSFER_NUMBER);
-  const noTransfer = env.TRANSFER_NUMBER ? "" : readFileSync("prompt_no_transfer.md", "utf8");
+  // No Transfer Call tool: choosing transfer only speaks a line (see DECISIONS.md).
+  const tools = JSON.parse(unmask(readFileSync("tools/tools.json", "utf8")));
   const voice = JSON.parse(readFileSync("voice.json", "utf8"));
   const api_tools = {
     tools: tools.map(({ value, ...t }) => t),
     tools_params: Object.fromEntries(tools.map((t) => [t.name,
       t.key === "transfer_call" ? { ...t.value, param: JSON.stringify(t.value.param) } : t.value])),
   };
-  const prompt = readFileSync("prompt.md", "utf8") + noTransfer;
+  const prompt = readFileSync("prompt.md", "utf8");
   return {
     agent_config: {
       agent_name: "Airtel internet support",
@@ -60,7 +58,17 @@ function build() {
 }
 
 const cmd = process.argv[2];
-if (cmd === "me") {
+if (cmd === "wrongkey") {
+  // Test case 10: a separate copy of the agent with an invalid class key. The live agent is not touched.
+  env.MESA_CLASS_KEY = "invalid-test-key";
+  process.env.MESA_CLASS_KEY = "invalid-test-key";
+  const body = build();
+  const tools = body.agent_config.tasks[0].tools_config.api_tools.tools_params;
+  for (const t of Object.values(tools)) if (t.api_token) t.api_token = "Bearer invalid-test-key";
+  body.agent_config.agent_name = "Airtel wrong key test";
+  const copy = process.argv[3];
+  console.log(copy ? (await api("PUT", "/v2/agent/" + copy, body)).state ?? "copy updated" : (await api("POST", "/v2/agent", body)).agent_id);
+} else if (cmd === "me") {
   const me = await api("GET", "/user/me");
   console.log("wallet:", me.wallet, "| concurrency:", JSON.stringify(me.concurrency ?? null));
 } else if (cmd === "voices") {

@@ -7,6 +7,5 @@
 - Sarvam bulbul:v3 voice. Why: Indian voice. Not yet checked by ear or for price tier.
 - Max call length 300 seconds. Why: $4 of credit. Rejected: no limit.
 - X-Mesa-Soft-Errors header on every tool. Why: the agent can read error replies. Rejected: letting non-2xx bodies be dropped.
-- "Ask for a human" offers ticket or transfer once; transfer needs a phone call, to be confirmed. 
-- Transfer Call added once the student gave a number. It is kept only in .env and masked in saved files. Rejected: a dummy number. A live transfer is not yet tested.
 - Bolna multilingual setup: English (default) and Hindi, each with its own Deepgram listening language and Sarvam voice, switching automatically. Why: the caller may use either. Rejected: a single Hindi or mixed setting.
+- No real transfer (student's decision). Choosing transfer only says "I am connecting you to a call"; nobody is connected. Why: it shows the feature exists. Rejected: Bolna Transfer Call with a live number, which was configured earlier and removed. The case study expects Transfer Call.
