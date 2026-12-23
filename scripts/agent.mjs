@@ -16,8 +16,11 @@ const show = (x) => console.log(mask(JSON.stringify(x, null, 1)));
 const id = existsSync("agent_id.txt") ? readFileSync("agent_id.txt", "utf8").trim() : "";
 
 function build() {
-  need("MESA_CLASS_KEY", "TRANSFER_NUMBER");
-  const tools = JSON.parse(unmask(readFileSync("tools/tools.json", "utf8")));
+  need("MESA_CLASS_KEY");
+  // Without a transfer number the Transfer Call tool is left out, and the prompt says so.
+  const tools = JSON.parse(unmask(readFileSync("tools/tools.json", "utf8")))
+    .filter((t) => t.key !== "transfer_call" || env.TRANSFER_NUMBER);
+  const noTransfer = env.TRANSFER_NUMBER ? "" : readFileSync("prompt_no_transfer.md", "utf8");
   const voice = JSON.parse(readFileSync("voice.json", "utf8"));
   const api_tools = {
     tools: tools.map(({ value, ...t }) => t),
@@ -34,7 +37,7 @@ function build() {
         tools_config: {
           llm_agent: { agent_type: "simple_llm_agent", agent_flow_type: "streaming",
             llm_config: { provider: "openai", model: "gpt-5.4-mini", max_tokens: 200, temperature: 1 } },
-          transcriber: { provider: "deepgram", model: "nova-3", language: "multi", stream: true,
+          transcriber: { provider: "deepgram", model: "nova-3", language: "multi-hi", stream: true,
             encoding: "linear16", sampling_rate: 16000, endpointing: 400, keywords: "Airtel,Xstream,fiber,ticket,recharge" },
           synthesizer: { ...voice, stream: true, buffer_size: 150, audio_format: "wav" },
           input: { provider: "plivo", format: "wav" },
@@ -44,7 +47,7 @@ function build() {
         task_config: { call_terminate: 300, hangup_after_silence: 20, number_of_words_for_interruption: 2 },
       }],
     },
-    agent_prompts: { task_1: { system_prompt: readFileSync("prompt.md", "utf8") } },
+    agent_prompts: { task_1: { system_prompt: readFileSync("prompt.md", "utf8") + noTransfer } },
   };
 }
 

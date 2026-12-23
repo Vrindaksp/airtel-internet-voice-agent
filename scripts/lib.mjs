@@ -9,7 +9,11 @@ if (existsSync(".env"))
     if (m && NAMES.includes(m[1])) env[m[1]] = m[2].trim().replace(/^["']|["']$/g, "").replace(/^Bearer\s+/i, "");
   }
 
-export const need = (...names) => {
+// Accept a pasted header line or label by keeping only the key itself.
+const SHAPE = { BOLNA_API_KEY: /\bbn-[A-Za-z0-9_-]+/, MESA_CLASS_KEY: /mesa-s\d-[A-Za-z0-9]+/ };
+for (const [n, re] of Object.entries(SHAPE)) env[n] = env[n]?.match(re)?.[0] ?? env[n];
+
+export const need =(...names) => {
   const missing = names.filter((n) => !env[n]);
   if (missing.length) { console.error("Missing in .env: " + missing.join(", ")); process.exit(1); }
 };

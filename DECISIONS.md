@@ -8,3 +8,4 @@
 - Max call length 300 seconds. Why: $4 of credit. Rejected: no limit.
 - X-Mesa-Soft-Errors header on every tool. Why: the agent can read error replies. Rejected: letting non-2xx bodies be dropped.
 - "Ask for a human" offers ticket or transfer once; transfer needs a phone call, to be confirmed. 
+- No transfer number for now; Transfer Call is left out and the agent says live transfer is not connected. Why: the student will add it later. Rejected: a dummy number, which could dial a stranger or drop the call.
