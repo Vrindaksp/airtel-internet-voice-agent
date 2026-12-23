@@ -3,3 +3,4 @@
 *.raw.json
 node_modules/
 !deck.pdf
+brag-output/
