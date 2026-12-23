@@ -27,6 +27,7 @@ function build() {
     tools_params: Object.fromEntries(tools.map((t) => [t.name,
       t.key === "transfer_call" ? { ...t.value, param: JSON.stringify(t.value.param) } : t.value])),
   };
+  const prompt = readFileSync("prompt.md", "utf8") + noTransfer;
   return {
     agent_config: {
       agent_name: "Airtel internet support",
@@ -37,17 +38,24 @@ function build() {
         tools_config: {
           llm_agent: { agent_type: "simple_llm_agent", agent_flow_type: "streaming",
             llm_config: { provider: "openai", model: "gpt-5.4-mini", max_tokens: 200, temperature: 1 } },
-          transcriber: { provider: "deepgram", model: "nova-3", language: "multi-hi", stream: true,
+          transcriber: { provider: "deepgram", model: "nova-3", language: "en", stream: true,
             encoding: "linear16", sampling_rate: 16000, endpointing: 400, keywords: "Airtel,Xstream,fiber,ticket,recharge" },
           synthesizer: { ...voice, stream: true, buffer_size: 150, audio_format: "wav" },
           input: { provider: "plivo", format: "wav" },
           output: { provider: "plivo", format: "wav" },
           api_tools,
+          // English and Hindi each get their own listening model; Bolna switches by what the caller speaks.
+          multilingual_config: { enabled: true, active_language: "en", language_switch_trigger: "requested_or_auto_detected",
+            languages: {
+              en: { transcriber: { language: "en" }, synthesizer: voice, system_prompt: prompt },
+              hi: { transcriber: { language: "hi" }, system_prompt: prompt + readFileSync("prompt_hindi.md", "utf8"),
+                synthesizer: { ...voice, provider_config: { ...voice.provider_config, language: "hi" } } },
+            } },
         },
         task_config: { call_terminate: 300, hangup_after_silence: 20, number_of_words_for_interruption: 2 },
       }],
     },
-    agent_prompts: { task_1: { system_prompt: readFileSync("prompt.md", "utf8") + noTransfer } },
+    agent_prompts: { task_1: { system_prompt: prompt } },
   };
 }
 
