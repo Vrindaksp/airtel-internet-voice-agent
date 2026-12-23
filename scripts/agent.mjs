@@ -37,7 +37,7 @@ function build() {
           llm_agent: { agent_type: "simple_llm_agent", agent_flow_type: "streaming",
             llm_config: { provider: "openai", model: "gpt-5.4-mini", max_tokens: 200, temperature: 1 } },
           transcriber: { provider: "deepgram", model: "nova-3", language: "en", stream: true,
-            encoding: "linear16", sampling_rate: 16000, endpointing: 400, keywords: "Airtel,Xstream,fiber,ticket,recharge" },
+            encoding: "linear16", sampling_rate: 16000, endpointing: 700, keywords: "Airtel,Xstream,fiber,ticket,recharge" },
           synthesizer: { ...voice, stream: true, buffer_size: 150, audio_format: "wav" },
           input: { provider: "plivo", format: "wav" },
           output: { provider: "plivo", format: "wav" },

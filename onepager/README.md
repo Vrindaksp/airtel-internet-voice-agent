@@ -16,4 +16,4 @@
 
 Run: copy `.env.example` to `.env`, fill it, then `node scripts/agent.mjs deploy`. Secret check: `node scripts/secret_scan.mjs`.
 
-Limits: no voice call tested yet, so latency and Hindi speech are unmeasured.
+Limits: the one full voice call did not get past verification; the fix is retested in chat only. Hindi speech and end-to-end latency are unmeasured.

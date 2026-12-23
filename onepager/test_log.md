@@ -1,6 +1,6 @@
 # Test log (23 December 2026)
 
-Every result below is a **chat** test in the Bolna dashboard. No **voice call** has been made, so latency is not measured.
+Results below are **chat** tests in the Bolna dashboard unless marked **voice call**.
 Per-case results and pass rules are in `tests.csv`: 16 pass, 1 partly tested, 9 not run. All 15 P0 cases pass in chat (some on earlier prompt versions).
 
 ## Failures found and fixed
@@ -25,3 +25,10 @@ There is no real transfer, by design.
 - Chat uses a little credit: the dashboard showed $4.92 before testing and $4.81 after.
 - Voice: $0.06 per minute Standard rate (dashboard), at most about $0.30 for a 300 s call.
 - Latency median and worst: not measured.
+
+## Voice call 1 (web call, 23 December, 178 s, $0.17)
+- Verification **failed**: the numbers heard were not sandbox test accounts, and one test number arrived in pieces with the wrong digit count. Asha kept asking for the whole number.
+- An unverified caller asking for a person heard "I am connecting you to a call". No ticket was raised.
+- Model time to first token: median 331 ms, worst 414 ms. Speech time to first audio: median about 174 ms, worst 686 ms. End-to-end response delay was not measured.
+- Fix after the call: join digits spoken in pieces, stop after two failed lookups, wait longer for pauses (400 to 700 ms). Retested in **chat** only.
+- An earlier 14 s call ($0.03) ended before any check.
