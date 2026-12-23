@@ -32,3 +32,9 @@ There is no real transfer, by design.
 - Model time to first token: median 331 ms, worst 414 ms. Speech time to first audio: median about 174 ms, worst 686 ms. End-to-end response delay was not measured.
 - Fix after the call: join digits spoken in pieces, stop after two failed lookups, wait longer for pauses (400 to 700 ms). Retested in **chat** only.
 - An earlier 14 s call ($0.03) ended before any check.
+
+## Voice call 2 (web call, 23 December, 116 s, $0.11): line fault path works
+- Pass: number heard and read back, verification, outage check, line test, fiber box fix step, "okay wait" not taken as yes, Hindi understood and answered in Hindi, transfer or ticket question, "I am connecting you to a call".
+- Not covered by voice: saying yes to a ticket, reading and repeating the ticket ID.
+- Seen: the ticket question and the two option question were in English although the caller spoke Hindi.
+- Model time to first token: median 356 ms, worst 738 ms (10 turns). Speech time to first audio: median 175 ms, worst 193 ms. End-to-end response delay was not measured.
